@@ -1,0 +1,305 @@
+<!DOCTYPE html> 
+<html lang="en" class="scroll-smooth"> 
+    <head> <meta charset="UTF-8">
+         <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+         <title>Intelligent Programming Education Platform</title>
+          <script src="https://cdn.tailwindcss.com"></script>
+           <script src="https://cdn.jsdelivr.net/npm/chart.js"></script> 
+           <link rel="preconnect" href="https://fonts.googleapis.com"> 
+           <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> 
+           <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"> 
+           <!-- Chosen Palette: Calm Harmony (Warm neutrals with subtle teal accents) --> 
+            <!-- Application Structure Plan: A single-page, vertical scrolling layout with a sticky top navigation for easy access to thematic sections (Intro, Audience, Features, Tech, Journey). The core features are organized into an interactive tabbed interface to prevent information overload and allow focused exploration. The user journey is visualized as a clear, step-by-step timeline. This structure was chosen to translate the logical flow of the project brief into an intuitive and engaging web experience. --> 
+             <!-- Visualization & Content Choices: Target Audience -> 
+              Goal: Inform -> Presentation: Icon cards (HTML/CSS) -> Interaction: Hover -> Justification: Clearly segments users. Core Features -> Goal: Organize -> Presentation: Tabbed interface (JS) -> Interaction: Click to reveal -> Justification: Manages dense information effectively. Gamification Impact -> Goal: Compare -> Viz: Doughnut Chart (Chart.js/Canvas) -> Interaction: Hover tooltips -> Justification: Visually represents the relative importance of gamification elements. User Flow -> Goal: Show Change/Process -> 
+              Presentation: Vertical timeline (HTML/CSS) -> Interaction: Static -> Justification: Clearly illustrates the sequential user journey. --> 
+              <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+                <style> body { font-family: 'Inter', sans-serif; background-color: #f8f7f4; color: #4a4a4a; }
+                 .chart-container { position: relative; width: 100%; max-width: 400px; margin-left: auto; margin-right: auto; height: 400px; max-height: 40vh; }
+                  .nav-link { transition: color 0.3s ease; }
+                   .nav-link:hover { color: #14b8a6; }
+                    .tab-btn { transition: all 0.3s ease; }
+                     .tab-btn.active { color: #14b8a6; border-color: #14b8a6; background-color: #f0fdfa; }
+                      .timeline-item::before { content: ''; position: absolute; top: 1rem; left: -2.625rem; width: 1.25rem; height: 1.25rem; background-color: #e5e7eb; border-radius: 9999px; border: 4px solid #f8f7f4; }
+                       .timeline-item:last-child::after { display: none; }
+                        .timeline-item::after { content: ''; position: absolute; top: 2rem; left: -2rem; bottom: -1rem; width: 2px; background-color: #e5e7eb; }
+                         </style>
+                          </head> 
+                          <body class="antialiased">
+
+<header class="bg-white/80 backdrop-blur-md sticky top-0 z-50 shadow-sm">
+    <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+        <h1 class="text-xl font-bold text-gray-800">Project Vision</h1>
+        <div class="hidden md:flex space-x-8">
+            <a href="#audience" class="nav-link text-gray-600 font-medium">Audience</a>
+            <a href="#features" class="nav-link text-gray-600 font-medium">Features</a>
+            <a href="#stack" class="nav-link text-gray-600 font-medium">Tech Stack</a>
+            <a href="#journey" class="nav-link text-gray-600 font-medium">User Journey</a>
+        </div>
+    </nav>
+</header>
+
+<main class="container mx-auto px-6 py-12">
+    <section id="goal" class="text-center mb-24">
+        <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4">Intelligent Programming Education Platform</h2>
+        <p class="max-w-3xl mx-auto text-lg text-gray-600">
+            A web-based, AI-powered educational platform to make learning to code more intuitive, engaging, and supportive through real-time, intelligent assistance.
+        </p>
+    </section>
+
+    <section id="audience" class="mb-24 scroll-mt-24">
+        <div class="text-center mb-12">
+            <h3 class="text-3xl font-bold text-gray-900">Target Audience</h3>
+            <p class="text-gray-600 mt-2">Designed for a diverse range of learners and educators in the programming space.</p>
+        </div>
+        <div class="grid md:grid-cols-3 gap-8">
+            <div class="bg-white p-8 rounded-xl shadow-md hover:shadow-lg transition-shadow duration-300">
+                <div class="text-4xl mb-4 text-teal-500">🎓</div>
+                <h4 class="text-xl font-semibold text-gray-800 mb-2">Beginner Programmers</h4>
+                <p class="text-gray-600">High school or university students and self-learners starting their coding journey from scratch.</p>
+            </div>
+            <div class="bg-white p-8 rounded-xl shadow-md hover:shadow-lg transition-shadow duration-300">
+                <div class="text-4xl mb-4 text-teal-500">🚀</div>
+                <h4 class="text-xl font-semibold text-gray-800 mb-2">Intermediate Learners</h4>
+                <p class="text-gray-600">Individuals looking to expand their skills into new languages or master data structures and algorithms.</p>
+            </div>
+            <div class="bg-white p-8 rounded-xl shadow-md hover:shadow-lg transition-shadow duration-300">
+                <div class="text-4xl mb-4 text-teal-500">👩‍🏫</div>
+                <h4 class="text-xl font-semibold text-gray-800 mb-2">Educators</h4>
+                <p class="text-gray-600">Teachers and professors who want to integrate an interactive, intelligent learning tool into their curriculum.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="features" class="mb-24 scroll-mt-24">
+        <div class="text-center mb-12">
+            <h3 class="text-3xl font-bold text-gray-900">Core Features & Functionality</h3>
+            <p class="text-gray-600 mt-2">Explore the key components that power the platform. Click on a feature to see the details.</p>
+        </div>
+        <div class="bg-white p-4 sm:p-8 rounded-xl shadow-lg">
+            <div class="mb-8 border-b border-gray-200 flex flex-wrap -mb-px">
+                <button class="tab-btn active text-sm sm:text-base font-medium py-3 px-4 border-b-2" data-tab="ide">IDE</button>
+                <button class="tab-btn text-sm sm:text-base font-medium py-3 px-4 border-b-2 border-transparent text-gray-500 hover:text-gray-700" data-tab="learning-path">Learning Path</button>
+                <button class="tab-btn text-sm sm:text-base font-medium py-3 px-4 border-b-2 border-transparent text-gray-500 hover:text-gray-700" data-tab="ai-debugging">AI Debugging</button>
+                <button class="tab-btn text-sm sm:text-base font-medium py-3 px-4 border-b-2 border-transparent text-gray-500 hover:text-gray-700" data-tab="gamification">Gamification</button>
+                <button class="tab-btn text-sm sm:text-base font-medium py-3 px-4 border-b-2 border-transparent text-gray-500 hover:text-gray-700" data-tab="community">Community</button>
+            </div>
+            <div id="tab-content" class="min-h-[300px]">
+                <div class="tab-pane active" id="ide">
+                    <h4 class="text-2xl font-semibold text-gray-800 mb-4">Integrated Development Environment</h4>
+                    <ul class="list-disc list-inside space-y-2 text-gray-600">
+                        <li>Syntax highlighting for Python, JavaScript, C++, Java, and more.</li>
+                        <li>Live code execution and real-time output display.</li>
+                        <li>Built-in file management for handling multi-file projects.</li>
+                        <li>Version control integration to save snapshots or link to GitHub.</li>
+                    </ul>
+                </div>
+                <div class="tab-pane hidden" id="learning-path">
+                    <h4 class="text-2xl font-semibold text-gray-800 mb-4">Intelligent Learning Path</h4>
+                    <ul class="list-disc list-inside space-y-2 text-gray-600">
+                        <li>Onboarding assessment to gauge initial knowledge and learning style.</li>
+                        <li>Dynamic module sequencing that adapts to student progress and performance.</li>
+                        <li>Context-sensitive conceptual explanations alongside interactive code examples.</li>
+                    </ul>
+                </div>
+                <div class="tab-pane hidden" id="ai-debugging">
+                    <h4 class="text-2xl font-semibold text-gray-800 mb-4">AI-Powered Debugging & Assistance</h4>
+                    <ul class="list-disc list-inside space-y-2 text-gray-600">
+                        <li>Natural language explanations for complex error messages.</li>
+                        <li>"What If I..." feature to get code snippets from plain-English descriptions.</li>
+                        <li>Algorithmic analysis with hints on efficiency and correctness.</li>
+                        <li>Interactive code "walkthroughs" explaining logic line-by-line.</li>
+                    </ul>
+                </div>
+                <div class="tab-pane hidden" id="gamification">
+                    <h4 class="text-2xl font-semibold text-gray-800 mb-4">Progress Tracking & Gamification</h4>
+                    <div class="md:flex md:items-center">
+                         <div class="md:w-1/2">
+                            <ul class="list-disc list-inside space-y-2 text-gray-600">
+                                <li>Visual "Skill Tree" to show student progress and mastery.</li>
+                                <li>Achievements and badges for completing milestones and challenges.</li>
+                                <li>Anonymous leaderboards to foster friendly competition.</li>
+                                <li>Streak tracking to encourage daily practice and consistency.</li>
+                            </ul>
+                        </div>
+                        <div class="md:w-1/2 mt-8 md:mt-0">
+                            <p class="text-center text-gray-600 font-medium mb-2">Impact on Engagement</p>
+                            <div class="chart-container">
+                                <canvas id="gamificationChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-pane hidden" id="community">
+                    <h4 class="text-2xl font-semibold text-gray-800 mb-4">Community & Collaboration</h4>
+                    <ul class="list-disc list-inside space-y-2 text-gray-600">
+                        <li>Peer-to-peer debugging forums for collaborative problem-solving.</li>
+                        <li>AI-moderated forums to flag common questions and provide instant answers.</li>
+                        <li>A supportive environment for students to share projects and learn together.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="stack" class="mb-24 scroll-mt-24">
+        <div class="text-center mb-12">
+            <h3 class="text-3xl font-bold text-gray-900">Technology Stack</h3>
+            <p class="text-gray-600 mt-2">The modern technologies proposed to build this robust platform.</p>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div class="bg-white p-6 rounded-xl shadow-md text-center">
+                <div class="text-3xl mb-3">💻</div>
+                <h4 class="text-lg font-semibold text-gray-800">Front-End</h4>
+                <p class="text-gray-600">React or Vue.js</p>
+            </div>
+            <div class="bg-white p-6 rounded-xl shadow-md text-center">
+                <div class="text-3xl mb-3">⚙️</div>
+                <h4 class="text-lg font-semibold text-gray-800">Back-End</h4>
+                <p class="text-gray-600">Node.js or Python</p>
+            </div>
+            <div class="bg-white p-6 rounded-xl shadow-md text-center">
+                 <div class="text-3xl mb-3">🗃️</div>
+                <h4 class="text-lg font-semibold text-gray-800">Database</h4>
+                <p class="text-gray-600">MongoDB or Firestore</p>
+            </div>
+            <div class="bg-white p-6 rounded-xl shadow-md text-center">
+                 <div class="text-3xl mb-3">🧠</div>
+                <h4 class="text-lg font-semibold text-gray-800">AI/ML</h4>
+                <p class="text-gray-600">NLP & Code Analysis</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="journey" class="scroll-mt-24">
+         <div class="text-center mb-16">
+            <h3 class="text-3xl font-bold text-gray-900">The User Journey</h3>
+            <p class="text-gray-600 mt-2">A step-by-step walkthrough of a student's experience on the platform.</p>
+        </div>
+        <div class="relative max-w-2xl mx-auto pl-10">
+            <div class="timeline-item relative pb-12">
+                <h4 class="text-xl font-semibold text-gray-800">1. Onboarding</h4>
+                <p class="text-gray-600 mt-1">Student signs up and completes a quick skills assessment to personalize their learning path.</p>
+            </div>
+             <div class="timeline-item relative pb-12">
+                <h4 class="text-xl font-semibold text-gray-800">2. Personalized Dashboard</h4>
+                <p class="text-gray-600 mt-1">The platform presents a dashboard with recommended courses and challenges based on the assessment.</p>
+            </div>
+             <div class="timeline-item relative pb-12">
+                <h4 class="text-xl font-semibold text-gray-800">3. Code & Learn</h4>
+                <p class="text-gray-600 mt-1">Student enters the IDE, reads the lesson, and attempts the coding challenge with live feedback.</p>
+            </div>
+             <div class="timeline-item relative pb-12">
+                <h4 class="text-xl font-semibold text-gray-800">4. Encounter an Error</h4>
+                <p class="text-gray-600 mt-1">If code fails, the platform provides a clear, AI-driven explanation of the error.</p>
+            </div>
+             <div class="timeline-item relative pb-12">
+                <h4 class="text-xl font-semibold text-gray-800">5. Request AI Help</h4>
+                <p class="text-gray-600 mt-1">If stuck, the student uses the "What If I..." feature or requests a code walkthrough.</p>
+            </div>
+             <div class="timeline-item relative pb-12">
+                <h4 class="text-xl font-semibold text-gray-800">6. Milestone Completion</h4>
+                <p class="text-gray-600 mt-1">Upon completion, the student earns a badge and sees their skill tree grow.</p>
+            </div>
+            <div class="timeline-item relative pb-4">
+                <h4 class="text-xl font-semibold text-gray-800">7. Community Engagement</h4>
+                <p class="text-gray-600 mt-1">The student browses the forum, helps other learners, or asks their own questions.</p>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="bg-white mt-24 border-t">
+    <div class="container mx-auto px-6 py-6 text-center text-gray-500">
+        <p>&copy; 2025 Intelligent Programming Platform. Project Vision.</p>
+    </div>
+</footer>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const tabs = document.querySelectorAll('.tab-btn');
+        const panes = document.querySelectorAll('.tab-pane');
+
+        let chartInstance = null;
+
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const tabId = tab.dataset.tab;
+
+                tabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+
+                panes.forEach(pane => {
+                    if (pane.id === tabId) {
+                        pane.classList.remove('hidden');
+                        pane.classList.add('active');
+                    } else {
+                        pane.classList.add('hidden');
+                        pane.classList.remove('active');
+                    }
+                });
+
+                if (tabId === 'gamification' && !chartInstance) {
+                    renderGamificationChart();
+                }
+            });
+        });
+        
+        function renderGamificationChart() {
+            const ctx = document.getElementById('gamificationChart').getContext('2d');
+            if (chartInstance) {
+                chartInstance.destroy();
+            }
+            chartInstance = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Skill Tree', 'Achievements & Badges', 'Leaderboards', 'Streak Tracking'],
+                    datasets: [{
+                        label: 'Impact on Engagement',
+                        data: [40, 30, 15, 15],
+                        backgroundColor: [
+                            'rgba(20, 184, 166, 0.7)',
+                            'rgba(13, 148, 136, 0.7)',
+                            'rgba(15, 118, 110, 0.7)',
+                            'rgba(17, 94, 89, 0.7)'
+                        ],
+                        borderColor: [
+                            'rgba(20, 184, 166, 1)',
+                            'rgba(13, 148, 136, 1)',
+                            'rgba(15, 118, 110, 1)',
+                            'rgba(17, 94, 89, 1)'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                boxWidth: 12,
+                                padding: 20
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    let label = context.label || '';
+                                    if (label) {
+                                        label += ': ';
+                                    }
+                                    if (context.parsed !== null) {
+                                        label += context.parsed + '%';
+                                    }
+                                    return label;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+    });
+</script>
